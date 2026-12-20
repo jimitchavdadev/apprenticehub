@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ProjectBrief {
+  id          Int          @id @default(autoincrement())
+  code        String       @unique
+  title       String
+  competency  String
+  passScore   Int          @default(80)
+  submissions Submission[]
+}
+
+model Submission {
+  id             Int          @id @default(autoincrement())
+  apprenticeName String
+  version        Int          @default(1)
+  artifactUrl    String
+  rubricScore    Int?
+  mentorFeedback String?
+  signedOff      Boolean      @default(false)
+  briefId        Int
+  brief          ProjectBrief @relation(fields: [briefId], references: [id])
+}
