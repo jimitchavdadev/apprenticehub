@@ -3,6 +3,7 @@ import { BullModule } from '@nestjs/bullmq';
 import { PrismaModule } from './prisma.module';
 import { AssessmentController } from './assessment.controller';
 import { AssessmentService } from './assessment.service';
+import { MentorReviewProcessor } from './mentor-review.processor';
 
 @Module({
   imports: [
@@ -16,6 +17,6 @@ import { AssessmentService } from './assessment.service';
     BullModule.registerQueue({ name: 'mentor-reviews' }),
   ],
   controllers: [AssessmentController],
-  providers: [AssessmentService],
+  providers: [AssessmentService, MentorReviewProcessor],
 })
 export class AppModule {}
