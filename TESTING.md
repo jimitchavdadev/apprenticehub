@@ -1,4 +1,6 @@
 # ApprenticeHub — Testing Guide
 
-- Backend Vitest: `cd backend && npm run lint && npm run build && npm test` (`1 passed`)
-- Frontend Build & E2E: `cd frontend && npm run build && npx playwright test --reporter=list` (`1 passed (1.1s)`)
+- Backend Typecheck, Vitest & Build:
+  `cd backend && npm run lint && npm test -- --pool=vmThreads && npm run build` (`3 passed`)
+- Frontend Build & E2E (against live NestJS `14505`, Nuxt 3 `13505`, PostgreSQL `15905`, Redis `16805`):
+  `cd frontend && NUXT_TELEMETRY_DISABLED=1 npm run build && npx playwright test --reporter=list` (`1 passed`)

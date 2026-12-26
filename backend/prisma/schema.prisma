@@ -24,6 +24,12 @@ model Submission {
   rubricScore    Int?
   mentorFeedback String?
   signedOff      Boolean      @default(false)
+  reviewQueued   Boolean      @default(false)
+  assessedAt     DateTime?
+  createdAt      DateTime     @default(now())
   briefId        Int
-  brief          ProjectBrief @relation(fields: [briefId], references: [id])
+  brief          ProjectBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
+
+  @@unique([briefId, apprenticeName, version])
+  @@index([briefId, signedOff])
 }
